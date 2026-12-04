@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kaderin Oyunu"
+  short_description: "Oyun tasarımı, üretimi, testi ve yayın hazırlığı"
+  default_prompt: "$kaderin-oyunu ile bu oyun için uygun araçları seç ve istenen kapsamı uygula."
