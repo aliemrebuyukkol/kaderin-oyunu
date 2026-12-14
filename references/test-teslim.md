@@ -18,11 +18,11 @@ Mobil tarayıcı emülasyonunun ve fiziksel cihaz kontrolünün sonuçlarını a
 ## Önceliğe göre kalite kapıları
 
 - **Oynanış** — başlangıç, kontrol, duraklatma/devam, kazanma/kaybetme, restart. Varsa kontrol cihazı değişimi, pencere odağı kaybı, yeniden bağlantı, kayıt/migration ve çevrimdışı akış. İncelenen değişiklik için en az bir hata veya sınır senaryosu ekle.
-- **Erişilebilirlik ve görsel** — okunabilir HUD, menü odak sırası, hedef ekran ve safe area, renk dışı durum işareti, ilgili ses ve hareket ayarları. En az bir temsilî gerçek oyun anında kareyi incele.
+- **Erişilebilirlik ve görsel** — okunabilir HUD, menü odak sırası, hedef ekran ve safe area, renk dışı durum işareti, ilgili ses ve hareket ayarları. En az bir temsilî gerçek oyun anında kareyi incele. Oyun UI'ını oynanış boyutunda, vitrin/ikon görsellerini ~300 px okunabilirlikte kontrol et ([vitrin ve oyun UI](vitrin-ui.md)).
 - **Performans** — hedef cihaz, çözünürlük, sahne ve test süresini kaydet. Frame pacing, yükleme veya yeniden başlatma süresi, bellek ve varlık boyutunu oyunun bütçesiyle karşılaştır. Web masaüstündeki iyi FPS'yi mobil kanıtı olarak kullanma.
 - **Çevrimiçi/UGC, kapsamdaysa** — sunucu otoritesi, oda/oturum, bağlantı kaybı, yeniden katılma, iki istemci, gecikme, yetkisiz istek reddi ve kayıt tutarlılığı. Sohbet/UGC varsa raporlama, engelleme, moderasyon ve veri saklama politikalarını hedef platformda doğrula. Testi yerel, staging veya yetkili ortama sınırla.
 - **Ekonomi ve satın alma, kapsamdaysa** — proje yetkisine uygun test ortamı, tekrar eden işlemde tek teslim, restore/geri yükleme, hata ve bağlantı kopması. Kayıt ve ödüller için doğrulanabilir tek otorite oluştur. Gerçek para işlemi için açık yetki gerekir.
-- **Dağıtım** — hedef sürüm, paket kimliği, build, bağımlılık/lisans ve atıf, platformun güncel sertifika/imza kuralları, yeni kurulum, gerekiyorsa eski sürümden yükseltme, asset yükleme, mağaza görseli/metni, gizlilik açıklamaları ve geri dönüş. Yerel paket ile mağaza başvurusu veya canlı yayın ayrı işlemlerdir.
+- **Dağıtım** — hedef sürüm, paket kimliği, build, bağımlılık/lisans ve atıf, platformun güncel sertifika/imza kuralları, yeni kurulum, gerekiyorsa eski sürümden yükseltme, asset yükleme, mağaza görseli/metni (varsa A/B vitrin testi), gizlilik açıklamaları ve geri dönüş. Yerel paket ile mağaza başvurusu veya canlı yayın ayrı işlemlerdir.
 
 Teslimde oynanabilir dosya veya çalıştırma yolunu, hedef build ve senaryo sonuçlarını, önemli uyumsuzlukları ve kontrol edilemeyen koşulları belirt. Otomatik oyuncu kazandıysa hangi akışın kanıtlandığını yaz. Yalnızca insan gözlemi varsa deneyim genellemesi yapmadan katılımcı ve senaryo sınırını belirt.
 

@@ -10,6 +10,7 @@
 | Piksel efekt, vurgu ve UI animasyonu | pixelfx | Canvas üzerinde prosedürel kullanım veya alfa kanallı PNG ve Aseprite biçimli atlas JSON. Kare sürelerini ve `meta.pixelfx` içindeki pivot/döngü bilgisini hedef motorda uygula. Galeri fontu için ayrı hak koşulunu kontrol et. |
 | Web 3D VFX, model ve ses | Three.js Game Skills | İlgili VFX başlangıç paketi ya da model/ses rehberine git. Dış API'ler isteğe bağlıdır, yetkili ya da yerel kaynaklarla da çalış. |
 | Orijinal BGM, ambiyans veya müzik döngüsü | ACE-Step 1.5 | Uyumlu yerel backend ve model varyantını seç. Apple Silicon'da MPS yolunu ve bellek gereksinimini, diğer sistemlerde README'deki backend seçeneklerini kontrol et. Boyut, süre ve döngü geçişi için sesi ayrıca düzenle. |
+| Mağaza thumbnail, oyun ikonu ve düzenlenebilir oyun UI | Virality Skills ([vitrin ve oyun UI](vitrin-ui.md)) | Niş analizi, oyun içi yakalamalardan brief/üretim ve 300 px okunabilirlik kontrolü; UI için görsel karşılaştırma, Simple/Refined ikon seçimi ve Figma/yerel düzenlenebilir katmanlar. |
 
 ## Üretim sözleşmeleri
 

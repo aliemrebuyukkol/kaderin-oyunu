@@ -1,6 +1,6 @@
 ---
 name: kaderin-oyunu
-description: Özgün dijital oyunları tasarla, geliştir, iyileştir, test et ve yayına hazırla. Oyun döngüsü, motor seçimi, 2D/3D varlıklar, ses, oyun hissi, modlama veya oynanabilir derleme istendiğinde kullan. İncelenen 20 oyun geliştirme kaynağını proje ihtiyacına göre birleştir.
+description: Özgün dijital oyunları tasarla, geliştir, iyileştir, test et ve yayına hazırla. Oyun döngüsü, motor seçimi, 2D/3D varlıklar, oyun UI, vitrin/thumbnail/ikon, ses, oyun hissi, modlama veya oynanabilir derleme istendiğinde kullan. İncelenen 21 oyun geliştirme kaynağını proje ihtiyacına göre birleştir.
 ---
 
 # Kaderin Oyunu
@@ -12,9 +12,10 @@ Oyun işini kullanıcının istediği kapsamda tamamla. Mevcut proje için önce
 - Konsept, kural, bölüm, denge, oyun hissi veya kapsamlı üretim planı → [tasarım ve üretim](references/tasarim-uretim.md).
 - Proje iskeleti, motor kararı, hareket, fizik, editör veya MCP → [motor ve entegrasyon](references/motor-entegrasyon.md).
 - Sprite, piksel VFX, 3D model, rig, animasyon, müzik veya ses → [görsel ve ses üretimi](references/gorsel-ses.md).
+- Oyun UI (HUD, mağaza, envanter), thumbnail, ikon veya vitrin/mağaza görseli → [vitrin ve oyun UI](references/vitrin-ui.md).
 - Oynanabilir derleme, cihaz QA, performans, çevrimiçi sistem, mağaza veya yayın hazırlığı → [test ve teslim](references/test-teslim.md).
 - Mevcut bir oyuna yetkili mod → [mod geliştirme](references/modlama.md) ve hedef platformun test bölümü.
-- Kaynakların tamamı, kullanım rolleri, lisans ve incelenen revizyonlar → [20 repo kataloğu](references/repo-katalogu.md). Bir araç seçildiğinde ilgili satırdan upstream dokümana geç.
+- Kaynakların tamamı, kullanım rolleri, lisans ve incelenen revizyonlar → [21 repo kataloğu](references/repo-katalogu.md). Bir araç seçildiğinde ilgili satırdan upstream dokümana geç.
 
 ## Uygula
 

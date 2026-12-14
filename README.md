@@ -6,7 +6,7 @@
 
 **Kaderin Oyunu**, yapay zekâ kodlama ajanları (OpenAI Codex ve Claude Code gibi) için yazılmış Türkçe bir **agent skill**'dir. Ajana bir oyun projesinde *nereden başlayacağını, hangi aracı ne zaman seçeceğini ve işi nasıl kanıtlayarak teslim edeceğini* öğretir.
 
-Skill tek başına bir oyun motoru ya da kütüphane değildir. Ajanın davranışını yönlendiren bir talimat paketidir. İçinde 6 konu rehberi ve 20 açık kaynak oyun geliştirme reposunu rollerine, lisanslarına ve sabitlenmiş commit'lerine göre sınıflandıran bir katalog bulunur.
+Skill tek başına bir oyun motoru ya da kütüphane değildir. Ajanın davranışını yönlendiren bir talimat paketidir. İçinde 7 referans dosyası (6 konu rehberi ve 21 açık kaynak oyun geliştirme reposunu rollerine, lisanslarına ve sabitlenmiş commit'lerine göre sınıflandıran bir katalog) bulunur.
 
 ## Ne işe yarar?
 
@@ -32,9 +32,10 @@ Bir ajana “oyun yap” dendiğinde sık görülen sorunlar şunlardır: her ar
 | Konsept, kural, bölüm, denge, oyun hissi, üretim planı | [`references/tasarim-uretim.md`](references/tasarim-uretim.md) | Tasarım özeti, türe özgü riskler (platformer, bulmaca, roguelike, ritim, anlatı, strateji), seviye düzeni, erişilebilirlik, kapsam yönetimi |
 | Proje iskeleti, motor kararı, hareket, fizik, editör, MCP | [`references/motor-entegrasyon.md`](references/motor-entegrasyon.md) | Hedefe göre motor seçimi (Phaser, Three.js, Godot, Unity/Unreal), Rapier fizik kuralları, editör köprülerinin kontrol listesi |
 | Sprite, piksel VFX, 3D model, rig, animasyon, müzik, ses | [`references/gorsel-ses.md`](references/gorsel-ses.md) | 2D, 3D ve ses için üretim sözleşmeleri (ölçek, pivot, FPS, glTF/GLB, loop noktaları), teslim formatları |
+| Oyun UI (HUD, mağaza, envanter), thumbnail, ikon, vitrin | [`references/vitrin-ui.md`](references/vitrin-ui.md) | Üst-alt niş analizi, 300 px okunabilirlik, brief/üretim eleme kuralları, görsel UI/ikon stili seçimi, Figma düzenlenebilir katmanlar |
 | Oynanabilir derleme, cihaz QA, performans, çevrimiçi, mağaza | [`references/test-teslim.md`](references/test-teslim.md) | Platforma göre test yöntemi ve beklenen kanıt, öncelik sırasına göre kalite kapıları |
 | Mevcut bir oyuna yetkili mod | [`references/modlama.md`](references/modlama.md) | Resmi SDK ve mod API'si, izole profil ve yedek, kurma ve kaldırma testi, paketleme sınırları |
-| Kaynakların tamamı, lisanslar, incelenen revizyonlar | [`references/repo-katalogu.md`](references/repo-katalogu.md) | 20 reponun lisansı, seçim gerekçesi, commit'e sabitlenmiş README ve lisans bağlantıları |
+| Kaynakların tamamı, lisanslar, incelenen revizyonlar | [`references/repo-katalogu.md`](references/repo-katalogu.md) | 21 reponun lisansı, seçim gerekçesi, commit'e sabitlenmiş README ve lisans bağlantıları |
 
 ## Uygulama döngüsü
 
@@ -48,20 +49,20 @@ Bir ajana “oyun yap” dendiğinde sık görülen sorunlar şunlardır: her ar
 4. **Güvenli kaynak kullanımı.** Dış repo, skill ve script'ler kaynak materyal olarak ele alınır. Lisans, bağımlılık, izin ve veri akışı kontrol edilir. Erişilemeyen ya da reddedilen bir araç yerine alternatif bir üretim yolu seçilir.
 5. **Gerçek test.** Kabul kriteri gerçek çalışma ortamında denenir. Gerçek girdi, durum değişimi ve görünür ya da duyulur geri bildirim kaydedilir. Görsel değişikliklerde gerçek kare incelenir.
 
-## 20 kaynak repo, 5 rol
+## 21 kaynak repo, 5 rol
 
 <p align="center">
-  <img src="docs/images/repo-haritasi.svg" alt="20 kaynak repo beş role ayrılmış: stüdyo ve tasarım akışı, editör köprüleri, motor ve fizik, görsel ve ses üretimi, test ve modlama" width="100%">
+  <img src="docs/images/repo-haritasi.svg" alt="21 kaynak repo beş role ayrılmış: stüdyo ve tasarım akışı, editör köprüleri, motor ve fizik, görsel, UI ve ses üretimi, test ve modlama" width="100%">
 </p>
 
-Katalog, 4 Aralık 2026 tarihli bir paylaşımda listelenen 20 repoyu temel alır. Her reponun README ve lisans bağlantısı incelenen commit'e sabitlenmiştir. Ayrıntılar [`references/repo-katalogu.md`](references/repo-katalogu.md) dosyasında.
+Katalog, 4 Aralık 2026 tarihli paylaşımdaki 20 repoyu ve 15 Aralık 2026'da vitrin görseli, ikon ve oyun UI akışı için eklenen `Virality Skills` reposunu temel alır. Her reponun README ve lisans bağlantısı incelenen commit'e sabitlenmiştir. Ayrıntılar [`references/repo-katalogu.md`](references/repo-katalogu.md) dosyasında.
 
 | Rol | Repolar |
 | --- | --- |
 | Stüdyo ve tasarım akışı | Claude Code Game Studios, Awesome Gamedev Agent Skills, Godogen, OhMyGame, Three.js Game Skills, DSH Game Studio |
 | Editör köprüleri (MCP) | MCP for Blender, Unity MCP, Godot AI, Unreal Engine Skills |
 | Motor ve fizik | Godot, Three.js, Phaser, Rapier |
-| Görsel ve ses üretimi | TRELLIS.2, Blender Skills, pixelfx, ACE-Step 1.5 |
+| Görsel, UI ve ses üretimi | TRELLIS.2, Blender Skills, pixelfx, ACE-Step 1.5, Virality Skills |
 | Test ve modlama | Playwright, Universal Modder |
 
 > Bu repo yukarıdaki projelerin hiçbirinin kodunu içermez. Yalnızca onlara bağlantı verir ve ne zaman kullanılacaklarını tarif eder. Her proje kendi lisansına tabidir. Model ağırlıkları, fontlar, varlıklar ve eklentiler için ayrı koşullar olabilir, bunları kullanacağınız sürümde ayrıca doğrulayın.
@@ -78,6 +79,7 @@ Katalog, 4 Aralık 2026 tarihli bir paylaşımda listelenen 20 repoyu temel alı
 - **Unity/Unreal'a 3D içerik:** Donanım uygunsa TRELLIS.2 ile erken taslak, Blender Skills ile temizlik, gerekirse Unity MCP ya da Unreal MCP, ardından motor içinde gerçek ölçek kontrolü.
 - **Hızlı önizleme:** OhMyGame varlık panosu, DSH Game Studio şablonu, tek HTML ya da WeChat çıktısı.
 - **Yetkili mod:** Resmi SDK ya da mod API'si, Universal Modder'dan izinli mod yolu, izole profil ve yedek, temiz kurma ve kaldırma testi.
+- **Vitrin görseli ve oyun UI:** Virality Skills (`roblox-thumbnails` + `roblox-ui-packs`) ile üst-alt niş analizi, oyun içi yakalamalardan thumbnail/ikon brief + 300 px okunabilirlik kontrolü ve Figma'da düzenlenebilir mağaza/HUD/envanter ekranı.
 
 ## Kalite kapıları
 
@@ -123,6 +125,10 @@ Godot 4 projemdeki zıplama hissini iyileştir: değişken zıplama yüksekliği
 Bu Three.js sahnesine Blender'dan gelen karakter modelini al; ölçek, eksen, pivot ve animasyon kliplerini kontrol et.
 ```
 
+```text
+$kaderin-oyunu ile Roblox oyunum için niş thumbnail analizi yap, oyun içi yakalamalardan thumbnail/ikon briefleri hazırla ve Figma'da düzenlenebilir bir mağaza ekranı kur.
+```
+
 ## Dosya yapısı
 
 ```text
@@ -134,9 +140,10 @@ kaderin-oyunu/
 │   ├── tasarim-uretim.md       # Tasarım, tür riskleri, kapsam yönetimi
 │   ├── motor-entegrasyon.md    # Motor seçimi, fizik, editör/MCP köprüleri
 │   ├── gorsel-ses.md           # 2D/3D/ses üretim sözleşmeleri
+│   ├── vitrin-ui.md            # Vitrin/thumbnail, ikon ve düzenlenebilir oyun UI
 │   ├── test-teslim.md          # Test yöntemleri ve kalite kapıları
 │   ├── modlama.md              # Yetkili mod geliştirme
-│   └── repo-katalogu.md        # 20 repo: lisans, rol, sabit commit
+│   └── repo-katalogu.md        # 21 repo: lisans, rol, sabit commit
 └── docs/images/                # README görselleri (SVG)
 ```
 
