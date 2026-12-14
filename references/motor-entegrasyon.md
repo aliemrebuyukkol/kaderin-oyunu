@@ -6,12 +6,12 @@
 | --- | --- | --- |
 | Mevcut oyun | Mevcut motor ve sürüm | Manifest, kilit dosyası, editör sürümü ve export hedefi esas. Sorun tek katmandaysa motor göçünü kapsam dışında tut. |
 | Tarayıcı 2D | Phaser | Kurulu ana sürümü belirle. Phaser 4 kılavuzlarını 4.x projelerde kullan. Mevcut sahne, girdi ve Arcade/Matter akışı yeterliyse fizik katmanını değiştirmenin maliyetine girme. |
-| Tarayıcı 3D | Three.js ve gerektiğinde Three.js Game Skills | Görüntü döngüsü, sahne, kamera ve GLB içe alma. Oyun durumu, girdi ve sahne yaşam döngüsünü açık kur. Hareket ve isabet için basit çarpışmayla başla, ihtiyaç varsa Rapier ekle. |
+| Tarayıcı 3D | Three.js (React projelerinde React Three Fiber) ve gerektiğinde Three.js Game Skills | Görüntü döngüsü, sahne, kamera ve GLB içe alma. React Three Fiber yalnız React tabanlı projelerde seçilir (R3F v8 ↔ React 18, v9 ↔ React 19). Büyük haritada hızlı raycast/çarpışma için `three-mesh-bvh`, tam ekran efektler (bloom/DOF) için `postprocessing` (mobil GPU bütçesi ölçülerek), dinamik fizik gerekiyorsa Rapier ekle. |
 | Bağımsız 2D/3D, editör ve yerel oyun dışa aktarımı | Godot | GDScript/C# tercihini, renderer ve export şablonunu hedef platformla sınayarak seç. Mevcut projede dil karışımını ve hedef platformda C# desteğini sürüme göre doğrula. |
 | Unity/Unreal ya da diğer motorlar | Kurulu motorun araç zinciri ve resmi dokümantasyonu | Awesome Gamedev Agent Skills'ten ilgili motor ve disiplin kılavuzunu seç. Unity C# veya Unreal Blueprint/C++ varlık sözleşmelerini koru. Alternatif araştırmasında Godogen motor karşılaştırmasını kullan. |
 | Küçük web/WeChat demosu veya stüdyo akışı | DSH Game Studio veya OhMyGame | İstenen şablon, kaynak kod taşınabilirliği, tarayıcı/cihaz ve dışa aktarım yürütme yolu belirleyici. Her ürünün paketini kendi ortamında çalıştır. |
 
-Rapier ayrı bir fizik kütüphanesi. Rust ve web/JS için uygun paket ve 2D/3D çeşidini doğrula. Godot veya Bevy'de ilgili adaptörün sürüm uyumunu ayrıca kontrol et. Tek fizik dünyasını otorite yap. Fizik sabit adımı, render interpolasyonu, collider ölçeği, sensör/katman maskesi ve hızlı nesne tünellemesini test et. Görsel transform ile fizik gövdesi arasında konum ve rotasyonun hangi yönde aktığını yaz. Ağ oyunu için motorun deterministik davrandığını varsaymadan hedef platform ve sürümlerde ölç.
+Rapier ayrı bir fizik kütüphanesi. Rust ve web/JS (eski `rapier.js` artık ana `dimforge/rapier` reposunun `typescript/` dizininde) için uygun paket ve 2D/3D çeşidini doğrula. Godot veya Bevy'de ilgili adaptörün sürüm uyumunu ayrıca kontrol et. Tek fizik dünyasını otorite yap. Fizik sabit adımı, render interpolasyonu, collider ölçeği, sensör/katman maskesi ve hızlı nesne tünellemesini test et. Görsel transform ile fizik gövdesi arasında konum ve rotasyonun hangi yönde aktığını yaz. Ağ oyunu için motorun deterministik davrandığını varsaymadan hedef platform ve sürümlerde ölç.
 
 ## Editör köprüsü gerektiğinde
 

@@ -6,7 +6,7 @@
 
 **Kaderin Oyunu**, yapay zekâ kodlama ajanları (OpenAI Codex ve Claude Code gibi) için yazılmış Türkçe bir **agent skill**'dir. Ajana bir oyun projesinde *nereden başlayacağını, hangi aracı ne zaman seçeceğini ve işi nasıl kanıtlayarak teslim edeceğini* öğretir.
 
-Skill tek başına bir oyun motoru ya da kütüphane değildir. Ajanın davranışını yönlendiren bir talimat paketidir. İçinde 7 referans dosyası (6 konu rehberi ve 21 açık kaynak oyun geliştirme reposunu rollerine, lisanslarına ve sabitlenmiş commit'lerine göre sınıflandıran bir katalog) bulunur.
+Skill tek başına bir oyun motoru ya da kütüphane değildir. Ajanın davranışını yönlendiren bir talimat paketidir. İçinde 7 referans dosyası (6 konu rehberi ve 26 açık kaynak oyun geliştirme reposunu rollerine, lisanslarına ve sabitlenmiş commit'lerine göre sınıflandıran bir katalog) bulunur.
 
 ## Ne işe yarar?
 
@@ -35,7 +35,7 @@ Bir ajana “oyun yap” dendiğinde sık görülen sorunlar şunlardır: her ar
 | Oyun UI (HUD, mağaza, envanter), thumbnail, ikon, vitrin | [`references/vitrin-ui.md`](references/vitrin-ui.md) | Üst-alt niş analizi, 300 px okunabilirlik, brief/üretim eleme kuralları, görsel UI/ikon stili seçimi, Figma düzenlenebilir katmanlar |
 | Oynanabilir derleme, cihaz QA, performans, çevrimiçi, mağaza | [`references/test-teslim.md`](references/test-teslim.md) | Platforma göre test yöntemi ve beklenen kanıt, öncelik sırasına göre kalite kapıları |
 | Mevcut bir oyuna yetkili mod | [`references/modlama.md`](references/modlama.md) | Resmi SDK ve mod API'si, izole profil ve yedek, kurma ve kaldırma testi, paketleme sınırları |
-| Kaynakların tamamı, lisanslar, incelenen revizyonlar | [`references/repo-katalogu.md`](references/repo-katalogu.md) | 21 reponun lisansı, seçim gerekçesi, commit'e sabitlenmiş README ve lisans bağlantıları |
+| Kaynakların tamamı, lisanslar, incelenen revizyonlar | [`references/repo-katalogu.md`](references/repo-katalogu.md) | 26 reponun lisansı, seçim gerekçesi, commit'e sabitlenmiş README ve lisans bağlantıları |
 
 ## Uygulama döngüsü
 
@@ -49,20 +49,20 @@ Bir ajana “oyun yap” dendiğinde sık görülen sorunlar şunlardır: her ar
 4. **Güvenli kaynak kullanımı.** Dış repo, skill ve script'ler kaynak materyal olarak ele alınır. Lisans, bağımlılık, izin ve veri akışı kontrol edilir. Erişilemeyen ya da reddedilen bir araç yerine alternatif bir üretim yolu seçilir.
 5. **Gerçek test.** Kabul kriteri gerçek çalışma ortamında denenir. Gerçek girdi, durum değişimi ve görünür ya da duyulur geri bildirim kaydedilir. Görsel değişikliklerde gerçek kare incelenir.
 
-## 21 kaynak repo, 5 rol
+## 26 kaynak repo, 5 rol
 
 <p align="center">
-  <img src="docs/images/repo-haritasi.svg" alt="21 kaynak repo beş role ayrılmış: stüdyo ve tasarım akışı, editör köprüleri, motor ve fizik, görsel, UI ve ses üretimi, test ve modlama" width="100%">
+  <img src="docs/images/repo-haritasi.svg" alt="26 kaynak repo beş role ayrılmış: stüdyo ve tasarım akışı, editör köprüleri, motor ve fizik, görsel, UI ve ses üretimi, test ve modlama" width="100%">
 </p>
 
-Katalog, 4 Aralık 2026 tarihli paylaşımdaki 20 repoyu ve 15 Aralık 2026'da vitrin görseli, ikon ve oyun UI akışı için eklenen `Virality Skills` reposunu temel alır. Her reponun README ve lisans bağlantısı incelenen commit'e sabitlenmiştir. Ayrıntılar [`references/repo-katalogu.md`](references/repo-katalogu.md) dosyasında.
+Katalog, 4 Aralık 2026 tarihli paylaşımdaki 20 repoyu ve 15 Aralık 2026'da eklenen vitrin/UI (`Virality Skills`) ile 3D web/Blender üretim yığını (`Blender`, `React Three Fiber`, `postprocessing`, `three-mesh-bvh`, `glTF-Transform`) kaynaklarını temel alır. Her reponun README ve lisans bağlantısı incelenen commit'e sabitlenmiştir. Ayrıntılar [`references/repo-katalogu.md`](references/repo-katalogu.md) dosyasında.
 
 | Rol | Repolar |
 | --- | --- |
 | Stüdyo ve tasarım akışı | Claude Code Game Studios, Awesome Gamedev Agent Skills, Godogen, OhMyGame, Three.js Game Skills, DSH Game Studio |
 | Editör köprüleri (MCP) | MCP for Blender, Unity MCP, Godot AI, Unreal Engine Skills |
-| Motor ve fizik | Godot, Three.js, Phaser, Rapier |
-| Görsel, UI ve ses üretimi | TRELLIS.2, Blender Skills, pixelfx, ACE-Step 1.5, Virality Skills |
+| Motor, render ve fizik | Godot, Three.js, Phaser, Rapier, React Three Fiber, postprocessing, three-mesh-bvh |
+| Görsel, UI ve ses üretimi | Blender, TRELLIS.2, Blender Skills, glTF-Transform, pixelfx, ACE-Step 1.5, Virality Skills |
 | Test ve modlama | Playwright, Universal Modder |
 
 > Bu repo yukarıdaki projelerin hiçbirinin kodunu içermez. Yalnızca onlara bağlantı verir ve ne zaman kullanılacaklarını tarif eder. Her proje kendi lisansına tabidir. Model ağırlıkları, fontlar, varlıklar ve eklentiler için ayrı koşullar olabilir, bunları kullanacağınız sürümde ayrıca doğrulayın.
@@ -74,7 +74,7 @@ Katalog, 4 Aralık 2026 tarihli paylaşımdaki 20 repoyu ve 15 Aralık 2026'da v
 </p>
 
 - **2D piksel web oyunu:** Phaser ile sahne ve girdi, tür rehberi, pixelfx ile atlas, Playwright ile gerçek girdi ve tamamlanan bir tur.
-- **3D tarayıcı oyunu:** Three.js, gerekiyorsa Rapier fizik, Blender'dan optimize GLB, Playwright ile oynanış ve mobil render testi.
+- **3D tarayıcı oyunu:** Three.js (React projelerinde React Three Fiber), gerekiyorsa Rapier fizik, büyük haritada `three-mesh-bvh`, kontrollü efektlerde `postprocessing`, Blender + `glTF-Transform` ile optimize GLB, Playwright ile oynanış ve mobil render testi.
 - **Godot dikey dilimi:** Godogen ya da Claude Code Game Studios ile proje akışı, Godot runtime, sürüm uygunsa Godot AI, uygun backend varsa ACE-Step ile özgün müzik döngüsü.
 - **Unity/Unreal'a 3D içerik:** Donanım uygunsa TRELLIS.2 ile erken taslak, Blender Skills ile temizlik, gerekirse Unity MCP ya da Unreal MCP, ardından motor içinde gerçek ölçek kontrolü.
 - **Hızlı önizleme:** OhMyGame varlık panosu, DSH Game Studio şablonu, tek HTML ya da WeChat çıktısı.
@@ -93,7 +93,7 @@ Teslimden önce kapsama giren her kapı ayrı kanıtla geçilir: oynanış, eri�
 
 Skill bir klasörden ibarettir. Klonlayıp ajanınızın skill dizinine koymanız yeterli.
 
-**OpenAI Codex**
+**[OpenAI Codex](https://github.com/openai/codex)**
 
 ```bash
 git clone https://github.com/aliemrebuyukkol/kaderin-oyunu.git ~/.codex/skills/kaderin-oyunu
@@ -143,7 +143,7 @@ kaderin-oyunu/
 │   ├── vitrin-ui.md            # Vitrin/thumbnail, ikon ve düzenlenebilir oyun UI
 │   ├── test-teslim.md          # Test yöntemleri ve kalite kapıları
 │   ├── modlama.md              # Yetkili mod geliştirme
-│   └── repo-katalogu.md        # 21 repo: lisans, rol, sabit commit
+│   └── repo-katalogu.md        # 26 repo: lisans, rol, sabit commit
 └── docs/images/                # README görselleri (SVG)
 ```
 

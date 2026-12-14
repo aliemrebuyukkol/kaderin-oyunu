@@ -1,6 +1,6 @@
 ---
 name: kaderin-oyunu
-description: Özgün dijital oyunları tasarla, geliştir, iyileştir, test et ve yayına hazırla. Oyun döngüsü, motor seçimi, 2D/3D varlıklar, oyun UI, vitrin/thumbnail/ikon, ses, oyun hissi, modlama veya oynanabilir derleme istendiğinde kullan. İncelenen 21 oyun geliştirme kaynağını proje ihtiyacına göre birleştir.
+description: Özgün dijital oyunları tasarla, geliştir, iyileştir, test et ve yayına hazırla. Oyun döngüsü, motor seçimi, 2D/3D varlıklar, oyun UI, vitrin/thumbnail/ikon, ses, oyun hissi, modlama veya oynanabilir derleme istendiğinde kullan. İncelenen 26 oyun geliştirme kaynağını proje ihtiyacına göre birleştir.
 ---
 
 # Kaderin Oyunu
@@ -15,7 +15,7 @@ Oyun işini kullanıcının istediği kapsamda tamamla. Mevcut proje için önce
 - Oyun UI (HUD, mağaza, envanter), thumbnail, ikon veya vitrin/mağaza görseli → [vitrin ve oyun UI](references/vitrin-ui.md).
 - Oynanabilir derleme, cihaz QA, performans, çevrimiçi sistem, mağaza veya yayın hazırlığı → [test ve teslim](references/test-teslim.md).
 - Mevcut bir oyuna yetkili mod → [mod geliştirme](references/modlama.md) ve hedef platformun test bölümü.
-- Kaynakların tamamı, kullanım rolleri, lisans ve incelenen revizyonlar → [21 repo kataloğu](references/repo-katalogu.md). Bir araç seçildiğinde ilgili satırdan upstream dokümana geç.
+- Kaynakların tamamı, kullanım rolleri, lisans ve incelenen revizyonlar → [26 repo kataloğu](references/repo-katalogu.md). Bir araç seçildiğinde ilgili satırdan upstream dokümana geç.
 
 ## Uygula
 
