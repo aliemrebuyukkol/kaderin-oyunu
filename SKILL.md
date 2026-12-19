@@ -17,6 +17,10 @@ Oyun işini kullanıcının istediği kapsamda tamamla. Mevcut proje için önce
 - Mevcut bir oyuna yetkili mod → [mod geliştirme](references/modlama.md) ve hedef platformun test bölümü.
 - Kaynakların tamamı, kullanım rolleri, lisans ve incelenen revizyonlar → [26 repo kataloğu](references/repo-katalogu.md). Bir araç seçildiğinde ilgili satırdan upstream dokümana geç.
 
+## Kafa Kafaya ile birlikte
+
+Kullanıcı birden çok ajanın tartışmasını veya ortak kararını istiyorsa ve `kafa-kafaya` skill'i kuruluysa toplantıyı onunla başlat. Aşağıdaki **ihtiyaç → kaynak → çıktı → doğrulama** zinciri gündemin iskeleti olur. Zaten bir toplantının içindeysen (`KAFA_TOPLANTIDA` ayarlı) yenisini açma; kendi koltuğundan bu rehberi uygula.
+
 ## Uygula
 
 1. Her ihtiyaç için mevcut çözümü değerlendir. Yeni seçimde hedef çıktı, motor/sürüm uyumu, varlığın teslim formatı, donanım, maliyet ve kurulum yükünü tart. Bir ana çalıştırma ortamı seç. Örtüşen stüdyo, motor, fizik ya da editör köprülerinden aynı işi yapacak olanları birlikte ekleme.
