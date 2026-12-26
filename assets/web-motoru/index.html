@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Dere Taşları</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<main id="play" hidden>
+ <button id="field" data-label="field"></button>
+ <div id="bar"><div id="track"><i></i></div><span id="daisies"></span></div>
+ <button id="pause" class="round" data-label="pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6v12M15.5 6v12"/></svg></button>
+ <p id="hint" hidden></p>
+ <p id="live" class="unseen" aria-live="polite"></p>
+</main>
+<nav id="home" hidden>
+ <h1 data-say="title"></h1>
+ <button id="purse" class="chip"></button>
+ <button id="gear" class="round" data-label="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M18 7h2M4 17h2M11 17h9M15.5 4.5v5M8.5 14.5v5"/></svg></button>
+ <div id="doors"><button id="go" class="big main"></button><button id="list" class="big" data-say="stages"></button><button id="store" class="big" data-say="shop"></button></div>
+</nav>
+<dialog id="menu"><p id="eyebrow"></p><h2 id="heading"></h2><p id="summary"></p><div id="body"></div><div id="actions"></div></dialog>
+<div id="loading" data-say="loading"></div>
+<script type="text/plain" id="effects" data-src="effects.wav"></script>
+<script type="text/plain" id="nature" data-src="brook.m4a"></script>
+<script src="engine/math.js"></script>
+<script src="engine/light.js"></script>
+<script src="engine/shaders.js"></script>
+<script src="engine/passes.js"></script>
+<script src="engine/mesh.js"></script>
+<script src="engine/renderer.js"></script>
+<script src="game/words.js"></script>
+<script src="game/rules.js"></script>
+<script src="game/stages.js"></script>
+<script src="game/hop.js"></script>
+<script src="game/lands.js"></script>
+<script src="game/things.js"></script>
+<script src="game/scene.js"></script>
+<script src="game/purse.js"></script>
+<script src="game/shop.js"></script>
+<script src="game/sounds.js"></script>
+<script src="game/sheets.js"></script>
+<script src="game/play.js"></script>
+<script>boot()</script>
+</body>
+</html>

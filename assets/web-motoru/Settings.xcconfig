@@ -1,0 +1,9 @@
+// The only place with ids of your own. Every product id in game/shop.js begins with the bundle id and a dot
+// (test/purse.cjs checks it).
+PRODUCT_BUNDLE_IDENTIFIER = com.example.stones
+DEVELOPMENT_TEAM =
+MARKETING_VERSION = 0.1.0
+CURRENT_PROJECT_VERSION = 1
+INFOPLIST_KEY_CFBundleDisplayName = Dere Taşları
+// Purses on several phones: switch on iCloud (key-value storage) for the app id, then take away the two slashes.
+// CODE_SIGN_ENTITLEMENTS = iOS/Game.entitlements

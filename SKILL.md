@@ -1,6 +1,6 @@
 ---
 name: kaderin-oyunu
-description: Özgün dijital oyunları tasarla, geliştir, iyileştir, test et ve yayına hazırla. Oyun döngüsü, motor seçimi, 2D/3D varlıklar, oyun UI, vitrin/thumbnail/ikon, ses, oyun hissi, modlama veya oynanabilir derleme istendiğinde kullan. İncelenen 26 oyun geliştirme kaynağını proje ihtiyacına göre birleştir.
+description: Özgün dijital oyunları tasarla, geliştir, iyileştir, test et ve yayına hazırla. Oyun döngüsü, bölüm ve zorluk sistemi, oyun ekonomisi (oyun parası, dükkân, kozmetik, uygulama içi satın alma, ödüllü reklam), motor seçimi, 2D/3D varlıklar, oyun UI, vitrin/thumbnail/ikon, ses, oyun hissi, modlama, oynanabilir derleme, TestFlight ve App Store hazırlığı istendiğinde kullan. Tarayıcıda ve iPhone'da çalışan küçük 3D oyunlar için hazır, test edilmiş bir web motoru ve örnek oyun içerir. Kullanıcı yalnızca "bana bir oyun yap", "bölüm ekle", "oyun çok kolay", "oyundan para kazanmak istiyorum" dese bile kullan. İncelenen 26 oyun geliştirme kaynağını proje ihtiyacına göre birleştir.
 ---
 
 # Kaderin Oyunu
@@ -10,12 +10,18 @@ Oyun işini kullanıcının istediği kapsamda tamamla. Mevcut proje için önce
 ## İhtiyaca göre kaynak seç
 
 - Konsept, kural, bölüm, denge, oyun hissi veya kapsamlı üretim planı → [tasarım ve üretim](references/tasarim-uretim.md).
+- Çok bölümlü oyun, yeni kural, çeşitlilik, zorluk ölçümü, otomatik oyuncu → [bölüm ve kural tasarımı](references/bolum-kural.md).
+- Oyun parası, dükkân, kozmetik eşya, satın alma, ödüllü reklam → [oyun ekonomisi](references/ekonomi.md).
 - Proje iskeleti, motor kararı, hareket, fizik, editör veya MCP → [motor ve entegrasyon](references/motor-entegrasyon.md).
+- Sıfırdan küçük 3D web ya da iPhone oyunu, motor kararı buna uygunsa → [web motoru](references/web-motoru.md). `assets/web-motoru` klasörünü projeye kopyala ve rehberi izle, motorun kaynağını baştan sona okuma.
 - Sprite, piksel VFX, 3D model, rig, animasyon, müzik veya ses → [görsel ve ses üretimi](references/gorsel-ses.md).
 - Oyun UI (HUD, mağaza, envanter), thumbnail, ikon veya vitrin/mağaza görseli → [vitrin ve oyun UI](references/vitrin-ui.md).
 - Oynanabilir derleme, cihaz QA, performans, çevrimiçi sistem, mağaza veya yayın hazırlığı → [test ve teslim](references/test-teslim.md).
+- iPhone paketi, TestFlight, App Store ürünü ya da inceleme → [iOS paketi ve yayın](references/ios-yayin.md).
 - Mevcut bir oyuna yetkili mod → [mod geliştirme](references/modlama.md) ve hedef platformun test bölümü.
 - Kaynakların tamamı, kullanım rolleri, lisans ve incelenen revizyonlar → [26 repo kataloğu](references/repo-katalogu.md). Bir araç seçildiğinde ilgili satırdan upstream dokümana geç.
+
+Birden çok konu varsa rehberleri iş sırasıyla aç: kural → bölüm → görüntü ve ses → arayüz → ekonomi → test → yayın. Bir rehberdeki sayı örnek oyundan gelir ve yanında kanıt durumu yazar: ölçülmüş olanı, bot tahminini ve sınanmamış varsayımı kullanıcıya aynı kesinlikle aktarma.
 
 ## Kafa Kafaya ile birlikte
 

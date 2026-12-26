@@ -20,6 +20,30 @@
 - **Ses ve müzik** — kullanım noktası, süre/tempo, örnekleme hızı, kanal, loop başlangıç ve bitişi, dosya biçimi ve bus. Oyun içi kayıtta döngü dikişi, ani seviye sıçraması, clipping, duraklatma/devam etme ve önemli SFX'in müzik üstünden duyulmasını kontrol et. Ritim oyunu için ses saatini ve hedef cihaz girdi gecikmesini ölç.
 - **Teslim** — düzenlenebilir kaynak, motor için dışa aktarım, kullanılan araç ve sürüm, kullanım koşulu ve gereken atıf. Model ağırlıkları, varlığın referansı ve üçüncü taraf font/dokular için geçerli koşulları ayrı incele.
 
+## Kendi motorunda görüntü
+
+[Web motoruyla](web-motoru.md) ya da benzer bir özel çizimle çalışırken öğrenilenler. Görüntüler Chrome ve iOS simülatöründe incelendi, telefonda kare hızı ölçülmedi.
+
+- **Tek ışık modeli, her nesne.** Aynı güneş, gölge, gök yansıması ve sis bütün malzemelerde kullanılsın. Bir nesne kendi ışığını taşıyorsa sahneye yapıştırılmış görünür.
+- **Dokuyu grafik işlemcisine boyat.** Zemin rengi, yükseklik ve pürüzlülük ilk açılışta dikişsiz gürültüden boyanır. Dosya küçülür, lisans sorusu çıkmaz.
+- **Işık veren gök ile bakılan gök ayrı iştir.** Yalnız ışık için boyanan gök ufukta lekeli görünür.
+- **Oyuncunun okuyacağı bilgi son işlemden etkilenmesin.** İşaretler bitmiş resmin üstüne çizilir, kamera hareketinin bulanıklığı çok azaltılır (örnekte %22). Bulanıklık ve parıltı oynanış çizgisini silmemelidir.
+- **Suyu fark ettir.** Gerçek su yukarıdan bakınca neredeyse görünmez. Oyunu bitiren suyun yansıması ve kenarı gerçekten daha güçlü olmalı.
+- **Hareketi art arda karelerde incele.** Yürüyüş, iz ve titreme tek karede görünmez. 1/60 saniye arayla sekiz kareyi yan yana koy.
+- **Bir kalıp, çok eşya.** Renk yuvası ve baskı deseni çizimde verilir. 135 eşyalık dolap böyle kuruldu, ekonomisi [burada](ekonomi.md).
+
+## Formülden ses
+
+Örnek ya da indirme kullanmadan kısa sesler üretirken:
+
+- **Sık duyulan her sesin beş çeşidi** olsun, karışık sırayla çalsın, aynısı art arda gelmesin. Tek adım sesi yirminci adımda sinir bozar.
+- **Adım ve çarpmada düz osilatör tonu kullanma.** Oyuncu bunu "bip" diye duyar. Süzülmüş gürültü, kısa ahşap ya da taş gövde titreşimi ve çok hafif bir kuyruk kullan.
+- **Doğa sesini çember üstünde üret.** Döngünün başı ve sonu aynı hesapta birleşirse dikiş duyulmaz. Dikişteki sıçramayı sayıyla ölç, 16 saniye iyi bir uzunluktur.
+- Çalarken sesin hızını ve yüksekliğini azıcık değiştir, tepeleri düşük tut.
+- **Ajan duyamaz.** Kırpılma, ses düzeyi ve dikiş ölçülebilir, güzellik ölçülemez. Bütün sesleri tek dosyada arka arkaya koyup kullanıcıya dinlet, "beğenildi" demeden önce cevabını bekle.
+- Kullanıcı müzik dinliyorsa oyunun doğa sesi sussun. Simülatör testlerinde ses kapalı olsun.
+- Tanıtım filmi için ses düzeyi hedefi yaklaşık −16 LUFS'tur. Filmi oyunun belirli anlarını sabit adımla ilerleterek çek: her çekim aynı çıkar, kare düşmez.
+
 Örnek birleşim: Yetkili 3D referans → TRELLIS.2 veya el modelleme → Blender Skills ile temizleme ve collider → Godot/Unity/Unreal/Three.js import → gerçek ışık, animasyon ve çarpışma testi. 2D için pixelfx → atlas → mevcut animasyon sistemi → gerçek oyun karesinde vuruş senkronu.
 
 Kaynak kartları ve sabit revizyonlar [repo kataloğunda](repo-katalogu.md).

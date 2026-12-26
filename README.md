@@ -6,7 +6,7 @@
 
 **Kaderin Oyunu**, yapay zekâ kodlama ajanları (OpenAI Codex ve Claude Code gibi) için yazılmış Türkçe bir **agent skill**'dir. Ajana bir oyun projesinde *nereden başlayacağını, hangi aracı ne zaman seçeceğini ve işi nasıl kanıtlayarak teslim edeceğini* öğretir.
 
-Skill tek başına bir oyun motoru ya da kütüphane değildir. Ajanın davranışını yönlendiren bir talimat paketidir. İçinde 7 referans dosyası (6 konu rehberi ve 26 açık kaynak oyun geliştirme reposunu rollerine, lisanslarına ve sabitlenmiş commit'lerine göre sınıflandıran bir katalog) bulunur.
+Skill öncelikle ajanın davranışını yönlendiren bir talimat paketidir. İçinde 11 referans dosyası (10 konu rehberi ve 26 açık kaynak oyun geliştirme reposunu rollerine, lisanslarına ve sabitlenmiş commit'lerine göre sınıflandıran bir katalog) bulunur. Yanında, küçük 3D oyunlar için kopyalanıp kullanılabilen bir **web motoru** ve onunla yazılmış örnek bir oyun gelir. Motoru kullanmak zorunlu değildir: ajan her projede önce mevcut motoru korur, yenisini ihtiyaca göre seçer.
 
 ## Ne işe yarar?
 
@@ -22,7 +22,7 @@ Bir ajana “oyun yap” dendiğinde sık görülen sorunlar şunlardır: her ar
 ## Nasıl çalışır?
 
 <p align="center">
-  <img src="docs/images/nasil-calisir.svg" alt="Kullanıcı isteği SKILL.md'ye gelir, SKILL.md isteği sınıflandırıp altı referans rehberinden uygun olanı açar" width="100%">
+  <img src="docs/images/nasil-calisir.svg" alt="Kullanıcı isteği SKILL.md'ye gelir, SKILL.md isteği sınıflandırıp on konu rehberinden uygun olanı açar" width="100%">
 </p>
 
 `SKILL.md` bir yönlendirici gibi çalışır. Gelen isteği sınıflandırır ve yalnızca ilgili rehberi açar:
@@ -30,10 +30,14 @@ Bir ajana “oyun yap” dendiğinde sık görülen sorunlar şunlardır: her ar
 | İstek türü | Açılan rehber | İçerik |
 | --- | --- | --- |
 | Konsept, kural, bölüm, denge, oyun hissi, üretim planı | [`references/tasarim-uretim.md`](references/tasarim-uretim.md) | Tasarım özeti, türe özgü riskler (platformer, bulmaca, roguelike, ritim, anlatı, strateji), seviye düzeni, erişilebilirlik, kapsam yönetimi |
+| Çok bölümlü oyun, yeni kural, çeşitlilik, zorluk | [`references/bolum-kural.md`](references/bolum-kural.md) | Tek yerde duran kural sözleşmesi, yedi oyun ailesi, elle tarif ve tohumla dizilim, bot oyuncularla zorluk ölçümü, adalet kuralları |
+| Oyun parası, dükkân, satın alma, ödüllü reklam | [`references/ekonomi.md`](references/ekonomi.md) | Kazanma ve harcama dengesi, eşya kataloğu, iki telefonda bozulmayan cüzdan, iade ve geri yükleme senaryoları |
 | Proje iskeleti, motor kararı, hareket, fizik, editör, MCP | [`references/motor-entegrasyon.md`](references/motor-entegrasyon.md) | Hedefe göre motor seçimi (Phaser, Three.js, Godot, Unity/Unreal), Rapier fizik kuralları, editör köprülerinin kontrol listesi |
+| Sıfırdan küçük 3D web ya da iPhone oyunu | [`references/web-motoru.md`](references/web-motoru.md) | Hazır motorun kurulumu, dosya haritası, kural, zemin, nesne ve bölüm ekleme tarifleri, tuzaklar, ne zaman seçilmeyeceği |
 | Sprite, piksel VFX, 3D model, rig, animasyon, müzik, ses | [`references/gorsel-ses.md`](references/gorsel-ses.md) | 2D, 3D ve ses için üretim sözleşmeleri (ölçek, pivot, FPS, glTF/GLB, loop noktaları), teslim formatları |
 | Oyun UI (HUD, mağaza, envanter), thumbnail, ikon, vitrin | [`references/vitrin-ui.md`](references/vitrin-ui.md) | Üst-alt niş analizi, 300 px okunabilirlik, brief/üretim eleme kuralları, görsel UI/ikon stili seçimi, Figma düzenlenebilir katmanlar |
 | Oynanabilir derleme, cihaz QA, performans, çevrimiçi, mağaza | [`references/test-teslim.md`](references/test-teslim.md) | Platforma göre test yöntemi ve beklenen kanıt, öncelik sırasına göre kalite kapıları |
+| iPhone paketi, TestFlight, App Store | [`references/ios-yayin.md`](references/ios-yayin.md) | Web oyununu uygulamaya koymak, imza ve yükleme sırası, ürünlerin incelemeye eklenmesi, sık görülen ret nedenleri |
 | Mevcut bir oyuna yetkili mod | [`references/modlama.md`](references/modlama.md) | Resmi SDK ve mod API'si, izole profil ve yedek, kurma ve kaldırma testi, paketleme sınırları |
 | Kaynakların tamamı, lisanslar, incelenen revizyonlar | [`references/repo-katalogu.md`](references/repo-katalogu.md) | 26 reponun lisansı, seçim gerekçesi, commit'e sabitlenmiş README ve lisans bağlantıları |
 
@@ -48,6 +52,29 @@ Bir ajana “oyun yap” dendiğinde sık görülen sorunlar şunlardır: her ar
 3. **En küçük oynanış dilimi.** Önce derlenebilir çekirdek döngü kurulur, sonra içerik, sanat, ses ve platform işleri gelir. Mevcut projede kayıt uyumluluğu ve kullanıcının değişiklikleri korunur.
 4. **Güvenli kaynak kullanımı.** Dış repo, skill ve script'ler kaynak materyal olarak ele alınır. Lisans, bağımlılık, izin ve veri akışı kontrol edilir. Erişilemeyen ya da reddedilen bir araç yerine alternatif bir üretim yolu seçilir.
 5. **Gerçek test.** Kabul kriteri gerçek çalışma ortamında denenir. Gerçek girdi, durum değişimi ve görünür ya da duyulur geri bildirim kaydedilir. Görsel değişikliklerde gerçek kare incelenir.
+
+## Web motoru ve örnek oyun
+
+[`assets/web-motoru`](assets/web-motoru) yalın JavaScript ve WebGL2 ile yazılmış, bağımlılığı olmayan küçük bir 3D motordur. Örnek oyunu **Dere Taşları**'nda bir top taştan taşa kendisi seker, oyuncu ineceği yeri seçer: 2 dünya, 8 bölüm, 4 kural, Türkçe ve İngilizce.
+
+<p align="center">
+  <img src="docs/images/dere-taslari.jpg" alt="Dere Taşları örnek oyunundan dört kare: gündüz dere, gün batımında göl, fener ışığında gece ve rüzgârlı akşam" width="100%">
+</p>
+
+```bash
+cp -R assets/web-motoru ~/oyunum && cd ~/oyunum && python3 pack.py
+```
+
+Çıkan `game.html` dosyası tarayıcıda doğrudan açılır.
+
+| Var | Yok |
+| --- | --- |
+| Güneş, yumuşak gölge, yansıtan su, sis, 12 ortam, 7 hava ve saat, zamansal kenar yumuşatma, hareket bulanıklığı | Fizik çözücü, kemikli animasyon, model yükleyici |
+| Formülden üretilen ses, dükkân, birleşebilen cüzdan, kayıt | Sunucu, çok oyunculu, reklam kiti |
+| iPhone kabuğu (StoreKit 2, iCloud), arşivleme betiği | Android kabuğu |
+| Kural, metin, cüzdan, oyun ve 5 telefon boyu testleri | Gerçek telefonda ölçülmüş kare hızı |
+
+Son satır önemlidir: motor bir M2 bilgisayarda Chrome'da ve iOS simülatöründe sınandı, gerçek telefonda henüz denenmedi.
 
 ## 26 kaynak repo, 5 rol
 
@@ -65,7 +92,7 @@ Katalog, 4 Aralık 2026 tarihli paylaşımdaki 20 repoyu ve 15 Aralık 2026'da e
 | Görsel, UI ve ses üretimi | Blender, TRELLIS.2, Blender Skills, glTF-Transform, pixelfx, ACE-Step 1.5, Virality Skills |
 | Test ve modlama | Playwright, Universal Modder |
 
-> Bu repo yukarıdaki projelerin hiçbirinin kodunu içermez. Yalnızca onlara bağlantı verir ve ne zaman kullanılacaklarını tarif eder. Her proje kendi lisansına tabidir. Model ağırlıkları, fontlar, varlıklar ve eklentiler için ayrı koşullar olabilir, bunları kullanacağınız sürümde ayrıca doğrulayın.
+> Bu repo yukarıdaki projelerin hiçbirinin kodunu içermez. Yalnızca onlara bağlantı verir ve ne zaman kullanılacaklarını tarif eder. `assets/web-motoru` bu skill için yazıldı. İçindeki tek alıntı parça olan ACES ton eğrisi (MIT) [`ATIFLAR.md`](assets/web-motoru/ATIFLAR.md) dosyasında belirtilir. Her proje kendi lisansına tabidir. Model ağırlıkları, fontlar, varlıklar ve eklentiler için ayrı koşullar olabilir, bunları kullanacağınız sürümde ayrıca doğrulayın.
 
 ## Örnek birleşimler
 
@@ -75,6 +102,7 @@ Katalog, 4 Aralık 2026 tarihli paylaşımdaki 20 repoyu ve 15 Aralık 2026'da e
 
 - **2D piksel web oyunu:** Phaser ile sahne ve girdi, tür rehberi, pixelfx ile atlas, Playwright ile gerçek girdi ve tamamlanan bir tur.
 - **3D tarayıcı oyunu:** Three.js (React projelerinde React Three Fiber), gerekiyorsa Rapier fizik, büyük haritada `three-mesh-bvh`, kontrollü efektlerde `postprocessing`, Blender + `glTF-Transform` ile optimize GLB, Playwright ile oynanış ve mobil render testi.
+- **Bağımlılıksız küçük 3D oyun:** `assets/web-motoru` kopyası, bölüm ve kural rehberi, yeni kural ve sahne, `node test/all.cjs`, gerekirse iPhone kabuğu.
 - **Godot dikey dilimi:** Godogen ya da Claude Code Game Studios ile proje akışı, Godot runtime, sürüm uygunsa Godot AI, uygun backend varsa ACE-Step ile özgün müzik döngüsü.
 - **Unity/Unreal'a 3D içerik:** Donanım uygunsa TRELLIS.2 ile erken taslak, Blender Skills ile temizlik, gerekirse Unity MCP ya da Unreal MCP, ardından motor içinde gerçek ölçek kontrolü.
 - **Hızlı önizleme:** OhMyGame varlık panosu, DSH Game Studio şablonu, tek HTML ya da WeChat çıktısı.
@@ -122,6 +150,14 @@ Godot 4 projemdeki zıplama hissini iyileştir: değişken zıplama yüksekliği
 ```
 
 ```text
+$kaderin-oyunu ile web motorunu kullanarak tek parmakla oynanan, 12 bölümlük bir denge oyunu yap ve iPhone boyunda test et.
+```
+
+```text
+Oyunuma oyun parası ve kozmetik dükkânı ekle. Parayla alınan hiçbir şey oyunu kolaylaştırmasın.
+```
+
+```text
 Bu Three.js sahnesine Blender'dan gelen karakter modelini al; ölçek, eksen, pivot ve animasyon kliplerini kontrol et.
 ```
 
@@ -138,13 +174,22 @@ kaderin-oyunu/
 │   └── openai.yaml             # Codex arayüz adı, kısa açıklama, varsayılan istem
 ├── references/
 │   ├── tasarim-uretim.md       # Tasarım, tür riskleri, kapsam yönetimi
+│   ├── bolum-kural.md          # Kural sözleşmesi, çeşitlilik, zorluk ölçümü
+│   ├── ekonomi.md              # Oyun parası, dükkân, cüzdan, satın alma
 │   ├── motor-entegrasyon.md    # Motor seçimi, fizik, editör/MCP köprüleri
+│   ├── web-motoru.md           # Hazır web motorunun kullanımı
 │   ├── gorsel-ses.md           # 2D/3D/ses üretim sözleşmeleri
 │   ├── vitrin-ui.md            # Vitrin/thumbnail, ikon ve düzenlenebilir oyun UI
 │   ├── test-teslim.md          # Test yöntemleri ve kalite kapıları
+│   ├── ios-yayin.md            # iPhone paketi, TestFlight, App Store
 │   ├── modlama.md              # Yetkili mod geliştirme
 │   └── repo-katalogu.md        # 26 repo: lisans, rol, sabit commit
-└── docs/images/                # README görselleri (SVG)
+├── assets/web-motoru/          # Kopyalanacak motor ve örnek oyun
+│   ├── engine/                 # Işık, su, malzeme, çizim (oyundan habersiz)
+│   ├── game/                   # Örnek oyun: Dere Taşları
+│   ├── test/  tools/  iOS/     # Testler, ses ve yayın betikleri, iPhone kabuğu
+│   └── BENIOKU.md  ATIFLAR.md
+└── docs/images/                # README görselleri
 ```
 
 ## Sınırlar
@@ -156,4 +201,4 @@ kaderin-oyunu/
 
 ## Lisans
 
-Bu repo için henüz bir lisans belirlenmedi. Katalogda bağlantı verilen projelerin her biri kendi lisansına tabidir.
+Bu repo için, içindeki web motoru dahil, henüz bir lisans belirlenmedi. Katalogda bağlantı verilen projelerin her biri kendi lisansına tabidir.
