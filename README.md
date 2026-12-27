@@ -72,7 +72,7 @@ cp -R assets/web-motoru ~/oyunum && cd ~/oyunum && python3 pack.py
 | Güneş, yumuşak gölge, yansıtan su, sis, 12 ortam, 7 hava ve saat, zamansal kenar yumuşatma, hareket bulanıklığı | Fizik çözücü, kemikli animasyon, model yükleyici |
 | Formülden üretilen ses, dükkân, birleşebilen cüzdan, kayıt | Sunucu, çok oyunculu, reklam kiti |
 | iPhone kabuğu (StoreKit 2, iCloud), arşivleme betiği | Android kabuğu |
-| Kural, metin, cüzdan, oyun ve 5 telefon boyu testleri | Gerçek telefonda ölçülmüş kare hızı |
+| Kural, metin, cüzdan, oyun ve 7 telefon boyu testleri | Gerçek telefonda ölçülmüş kare hızı |
 
 Son satır önemlidir: motor bir M2 bilgisayarda Chrome'da ve iOS simülatöründe sınandı, gerçek telefonda henüz denenmedi.
 
@@ -82,7 +82,7 @@ Son satır önemlidir: motor bir M2 bilgisayarda Chrome'da ve iOS simülatörün
   <img src="docs/images/repo-haritasi.svg" alt="26 kaynak repo beş role ayrılmış: stüdyo ve tasarım akışı, editör köprüleri, motor ve fizik, görsel, UI ve ses üretimi, test ve modlama" width="100%">
 </p>
 
-Katalog, 4 Aralık 2026 tarihli paylaşımdaki 20 repoyu ve 15 Aralık 2026'da eklenen vitrin/UI (`Virality Skills`) ile 3D web/Blender üretim yığını (`Blender`, `React Three Fiber`, `postprocessing`, `three-mesh-bvh`, `glTF-Transform`) kaynaklarını temel alır. Her reponun README ve lisans bağlantısı incelenen commit'e sabitlenmiştir. Ayrıntılar [`references/repo-katalogu.md`](references/repo-katalogu.md) dosyasında.
+Katalog, 4 Aralık 2026 tarihli paylaşımdaki 20 repoyu ve 15 Aralık 2026'da eklenen vitrin/UI (`Virality Skills`) ile 3D web/Blender üretim yığını (`Blender`, `React Three Fiber`, `postprocessing`, `three-mesh-bvh`, `glTF-Transform`) kaynaklarını temel alır. 27 Aralık 2026'da 26 reponun tamamı yeniden taranmış ve her reponun README/lisans bağlantısı incelenen güncel commit'e sabitlenmiştir. Ayrıntılar [`references/repo-katalogu.md`](references/repo-katalogu.md) dosyasında.
 
 | Rol | Repolar |
 | --- | --- |
@@ -107,7 +107,7 @@ Katalog, 4 Aralık 2026 tarihli paylaşımdaki 20 repoyu ve 15 Aralık 2026'da e
 - **Unity/Unreal'a 3D içerik:** Donanım uygunsa TRELLIS.2 ile erken taslak, Blender Skills ile temizlik, gerekirse Unity MCP ya da Unreal MCP, ardından motor içinde gerçek ölçek kontrolü.
 - **Hızlı önizleme:** OhMyGame varlık panosu, DSH Game Studio şablonu, tek HTML ya da WeChat çıktısı.
 - **Yetkili mod:** Resmi SDK ya da mod API'si, Universal Modder'dan izinli mod yolu, izole profil ve yedek, temiz kurma ve kaldırma testi.
-- **Vitrin görseli ve oyun UI:** Virality Skills (`roblox-thumbnails` + `roblox-ui-packs`) ile üst-alt niş analizi, oyun içi yakalamalardan thumbnail/ikon brief + 300 px okunabilirlik kontrolü ve Figma'da düzenlenebilir mağaza/HUD/envanter ekranı.
+- **Vitrin görseli ve oyun UI:** Virality Skills (NAAG Studio: `roblox-thumbnails`, `intelfy-vfx`, `roblox-gameplay`, `roblox-ui-packs`) ile üst-alt niş analizi, oyun içi yakalamalardan thumbnail/ikon brief + 300 px okunabilirlik kontrolü ve düzenlenebilir oyun UI ekranı (UI paket kütüphanesi çevrimdışıyken Figma/yerel bileşenlerle).
 
 ## Kalite kapıları
 

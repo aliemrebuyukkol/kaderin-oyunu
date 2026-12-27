@@ -23,6 +23,7 @@ Oyun parası, dükkân, kozmetik eşya, uygulama içi satın alma ya da ödüll�
 - **Kimlik satılmaz.** Cinsiyet, ten rengi ve saç bedava seçilir, hiçbir kıyafet cinsiyete kilitlenmez.
 - **Baskı kurma.** Rastgele kutu, sahte geri sayım, kayıp ekranında satış penceresi, süresi dolan oyun parası koyma. Bunlar hem oyuncunun güvenini hem mağaza incelemesini zorlar.
 - **Sonucu gösteren yer olmalı.** Kozmetiğin değeri görünmesinden gelir. Oyun içi kamera karakterin yalnız ayağını gösteriyorsa şapka satılmaz. Örnek oyunda bu yüzden ana ekranda yürüyen karakter ve bitişte kameranın geri çekildiği bir sahne kuruldu.
+- **Satışsız koleksiyon da seçenektir.** Reklam, satın alma ve hesap olmayan oyunlarda yıldız eşikleriyle açılan kozmetik ödüller (ör. kesede biriken taşlar) aynı ölçü ve kuralı koruyarak ilerleme motivasyonu verir.
 
 ## 2. Kazanma ve harcama
 
@@ -94,18 +95,22 @@ Bakiyeyi tek sayı olarak saklamak iki telefonda, yeniden kurulumda ve iadede bo
 - StoreKit 2: açılışta bitmemiş işlemleri ve sahiplikleri tara, `Transaction.updates` dinleyicisini satın almadan önce kur, doğrulanmamış işlemi sayma.
 - Tüketilen ürünün (oyun parası) işlemini cüzdana yazdıktan sonra bitir. Tüketilmeyen ürün geri yüklemeyle yeniden gelir.
 - Simülatörde gerçek satın alma denemesine güvenme. Yayından önce TestFlight'ta gerçek bir deneme alımı yap: al, iptal et, sil ve yeniden kur, geri yükle, çevrimdışı dene. Bunu yapmadan "satın alma çalışıyor" deme.
+- **Gelir/satış sayacı (RevenueCat gözlemci kipi):** Satış ve sahipliği StoreKit 2 + kendi cüzdanın yönetiyorsa RevenueCat yalnızca satış sayacı olarak yanına bağlanabilir (`purchasesAreCompletedBy: .myApp`, `storeKitVersion: .storeKit2`). İlk satın almaya kadar başlatma ki hiç alım yapmayan oyuncunun verisi dışarı gitmesin; simülatördeki sahte alımları sayma; bağlantı kesintisinde birkaç gecikmeli tekrar (`0, 8, 60 sn`) dene. Eklendiğinde gizlilik etiketinde satın alma geçmişi ve IP'den ülke bilgisini, ayrıca gizlilik sayfası metnini güncellemeyi unutma.
 - Yayın ve inceleme tuzakları için [iOS yayın rehberine](ios-yayin.md) geç.
 
 ## 8. Ödüllü reklam
 
 - **Yalnız oyuncu isterse.** Düğmeye basılmadan reklam başlamaz, zorunlu araya girme yoktur.
 - Uygulama "hazır" demedikçe düğmeyi hiç gösterme. Basınca açılmayan reklam düğmesi, düğme olmamasından kötüdür.
-- Ödülü yalnız **sonuna kadar izlenen** film verir. İptal ve hata ayrı durumlardır.
+- Ödülü yalnız **sonuna kadar izlenen** film verir. İptal ve hata ayrı durumlardır. Kapanış bildirimi hiç gelmeyen reklam için üst zaman aşımı (ör. 300 sn) koy; 12 saniyeden geç gelen reklam yanıtını da çöpe atma, bir sonraki istek için sakla.
 - Günlük üst sınır koy (örnek: 8). Uygun yerler: bir kez devam etme, bitişte kazancı ikiye katlama, özel eşyayı bir bölümlüğüne ödünç alma.
 - Reklamla devam edilen bölüm rekor yazmasın, yalnız "bitirdin" yıldızını versin.
-- Reklam kitini ancak ilk istekte başlat. Hiç reklam izlemeyen oyuncunun verisi hiçbir yere gitmez.
-- Kendi gerçek reklamını izlemek yasaktır. TestFlight, simülatör ve hata ayıklama derlemesinde test reklamı kullan.
-- **Reklam kitinin bedeli yalnız boyut değildir:** gizlilik etiketi, yaş soruları ve inceleme de ağırlaşır. İlk sürümde reklam kapalı kalacaksa kiti de çıkar.
+- Reklam kitini ancak ilk istekte başlat ve kişiselleştirmeyi/takibi başlatmadan önce kapat. Hiç reklam izlemeyen oyuncunun verisi hiçbir yere gitmez.
+- **İzin penceresi sözüne sadık kalsın:** Arayüz "yalnızca izninle başlar" diyorsa reklam SDK'sı seçimden önce başlatılmamalı; onay ve ret durumlarının ikisini de simülatörde sına **[ölçüldü]**.
+- **Kimlik yoksa derleme dursun:** Reklam kimliğinin `.env` ya da yapılandırmadan okunmaması yüzünden uygulamanın sessizce reklamsız yayına gitmesi gerçek bir tuzaktır **[ölçüldü]**. Reklamlı sürümde kimlik eksikse derleme başarısız olsun.
+- Kendi gerçek reklamını izlemek yasaktır. TestFlight, simülatör, hata ayıklama derlemesi (`DEBUG`), `sandboxReceipt` veya `embedded.mobileprovision` varsa test reklamı kullan; yalnız App Store sürümünde gerçek reklam iste. Yayından sonra ilk iş panelden gerçek gösterim geldiğini doğrula, yoksa makbuz ayrımı yanlış çalışıyor olabilir ve oyun sessizce gelir üretmez.
+- **SDK çakışmasına dikkat:** Reklam SDK'sı ile analiz SDK'sının (ör. Unity Ads 4.22 ile Google Analytics 12.19–13.2) soğuk açılışta aynı anda kimlik istemesi iş parçacığı yarışıyla uygulamayı düşürebilir **[ölçüldü]**. Gerekmeyen analiz SDK'sını çıkar; ikisi birlikteyse başlatmayı sırala ve soğuk açılışı tekrarlı test et.
+- **Reklam kitinin bedeli yalnız boyut değildir:** gizlilik etiketi, yaş soruları ve inceleme de ağırlaşır. İlk sürümde reklam kapalı kalacaksa kiti de çıkar. Yayın sonrasında reklam ağında `app-ads.txt`, mağaza kimliği (Store ID) bağlantısı ve ödeme profili tamamlanmadan ödeme alınamaz.
 
 ## 9. Testler
 

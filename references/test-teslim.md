@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | Tarayıcı | Playwright ve projenin mevcut test düzeni | Gerçek klavye/fare/dokunmatik olayları, açık oyun durumu, kazanma/kaybetme ve yeniden başlatma, sayfa/console hataları, hedef ekran görüntüsü. |
 | Three.js | Three.js Game Skills QA reçetesi ve gerekiyorsa Playwright | Canvas görünürlüğü ve oyun durumu birlikte. WebGL/WebGPU desteği, asset yüklemesi, yeniden boyutlandırma ve GPU kaynaklarının temizlenmesi kontrolü. |
-| Beceriyle gelen web motoru | `node test/all.cjs` ([motor rehberi](web-motoru.md)) | Kurallar, metinler, cüzdan, gerçek işaretçiyle oyun, her bölümün sonu, 5 telefon boyu. Tarayıcı bulunamazsa çıkan `NOT RUN` satırını rapora aynen yaz. |
+| Beceriyle gelen web motoru | `node test/all.cjs` ([motor rehberi](web-motoru.md)) | Kurallar, metinler, cüzdan, gerçek işaretçiyle oyun, her bölümün sonu, 7 telefon boyu. Tarayıcı bulunamazsa çıkan `NOT RUN` satırını rapora aynen yaz. |
 | Godot/Unity/Unreal | Motorun projesine ait test ve export komutları, gerektiğinde editör köprüsü | Başsız durum/kurallar testi ve gerçek render veya hedef cihaz çalıştırması. Kurulum yoksa çalıştırma sınırını açıkla. |
 | DSH Game Studio | Stüdyo playtest ve export, gerekirse Playwright | Şablona özel otomatik oyuncunun girdi/puan/phase kayıtları, bağımsız tarayıcıda HTML ve hedef gerekiyorsa WeChat geliştirici araçları veya gerçek cihaz. |
 | OhMyGame | Stüdyo içi önizleme ve hedef ortamda bağımsız çalıştırma | Proje dışa aktarımı, deterministik senaryo ve hedefin kabul kriteri. Paylaşıma açık link gerekiyorsa yayın yetkisini doğrula. |
@@ -14,7 +14,7 @@
 
 Bir test senaryosunda başlangıç durumunu ve gerekiyorsa seed'i sabitle. Kontrol girdisini gerçek olay olarak uygula. Durum sinyali veya hedef oyun olayı için bekle, süreyi tahmin eden sabit uykuya bel bağlama. Debug kancası kullanılıyorsa yalnızca gözlemlenebilirlik veya deterministik kurulum için kullan ve oyunun girdi işleme yolunu gerçek testte atlama. Canvas ekran görüntüsü ile çarpışma, puan veya kayıt sonucunu birlikte kontrol et. Sentetik ölçümleri ve insan oyun testlerini ayrı tut.
 
-Mobil tarayıcı emülasyonunun ve fiziksel cihaz kontrolünün sonuçlarını ayrı kaydet. Playwright `Touchscreen` tek dokunuşu `tap` ile emüle eder. Kaydırma, basılı tutma veya çoklu dokunma gerektiğinde ilgili girdi yolunu hedef cihazda veya o hareketi desteklediği doğrulanmış bir otomasyonla test et. [Playwright Touchscreen](https://playwright.dev/docs/api/class-touchscreen)
+Mobil tarayıcı emülasyonunun ve fiziksel cihaz kontrolünün sonuçlarını ayrı kaydet. Playwright `Touchscreen` tek dokunuşu `tap` ile emüle eder. Kaydırma, basılı tutma veya çoklu dokunma gerektiğinde ilgili girdi yolunu hedef cihazda ya da CDP `Input.dispatchTouchEvent` (`touchStart`/`touchMove`/`touchEnd`) gibi çoklu teması desteklediği doğrulanmış bir otomasyonla test et; parmak hareket etmeden bırakıldığında istenmeyen atış/tetikleme olmadığını da sına. [Playwright Touchscreen](https://playwright.dev/docs/api/class-touchscreen)
 
 ## Çok bölümlü oyunda testin göremediği yerler
 
@@ -25,6 +25,8 @@ Hepsi gerçek bir hatadan sonra eklendi:
 - **Grafik işlemcisini kaybettir ve geri ver** (`WEBGL_lose_context`). Telefon belleği dolunca bunu kendisi yapar.
 - **Testin kendisi yakalıyor mu?** Yeni testi bilerek bozulmuş kodla bir kez çalıştır. Hiç başarısız olmamış test kanıt değildir.
 - **Otomatik oyuncu hep doğru basar.** Yanlış basışın, engele en yakın doğru basışın ve bitişin resmine ayrıca bak.
+- **Ara telefon boylarını atlama ve WebKit'te de ölç.** Yalnız en küçük ve en büyük telefonu sınamak `874 × 402` ve `912 × 420` gibi ara boylarda taşan kartları kaçırır; ayrıca WebKit harf genişliği Chrome'dan biraz farklıdır, en uzun metin alt kümesini `-pageScript` ile iOS simülatöründe de koş **[ölçüldü]**.
+- **Çok dilli bütünlüğü kodla sına:** Tüm dillerde yer tutucular (`{0}`), `Intl.PluralRules` çoğul biçimleri, kod dosyalarına sızmış çevrilmemiş metinler ve harf/rakam kuralları otomatik kontrol edilsin. Tanıtım görseli ve video çekimlerinde fark edilen arayüz kusurlarını gerçek hata sayıp düzelt.
 - **Bağımsız testleri yan yana koş**, gerçek saniye ölçenleri tek başına koş. Yüklü bilgisayarda kare süresi ölçümü ve dokunma testi yanlış sonuç verir.
 - **Hız karşılaştırmasını sırayla yap:** eski sürüm, yeni sürüm, eski sürüm. Tek ölçüm bilgisayarın o anki yükünü gösterir.
 - Görüntü değişikliğini Chrome'dan sonra WebKit'te de aç. iOS'a özgü tuzaklar [iOS paketi ve yayın](ios-yayin.md) rehberinde.

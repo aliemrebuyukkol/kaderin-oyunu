@@ -21,6 +21,7 @@ Kanıt işaretleri: **[ölçüldü]** testte ya da cihazda görüldü, **[bot]**
 - **Boş duran oyuncu bitirememeli.** Bunu test yap: girdi vermeyen koşu her bölümde erken bitsin. Bir bölüm bu testten geçmiyorsa oynanmıyordur.
 - **Kuralı saniyeye değil adıma ya da tura bağla.** Dalga, ışık, hareketli engel "üçüncü adımda" değişsin. Mola, düşük kare hızı ve otomatik test o zaman aynı sonucu verir. Geri sayım sayacı koymadan da baskı kurulabilir: sürekli ilerleyen ayak zaten zaman baskısıdır.
 - **Sabit adımla hesapla.** Oynanış 1/120 saniyelik sabit adımla ilerlesin, savrulma gibi ivmeli kurallar onu da bölsün. 30, 60 ve 120 karede aynı girdinin aynı yere bastığını test et **[ölçüldü]**.
+- **Çok parmaklı harekete tek el seçeneği ekle.** Çift parmak gerektiren eylemde ayarlardan tek elle oynama seçeneği ver, fareyle oynarken kendiliğinden aç.
 
 ## 2. Kural sözleşmesi
 
@@ -43,6 +44,14 @@ Seçim kurallarında iki ek şart koy:
 - Doğru olan hep dışarıda ya da hep içeride kalmasın. Oyuncu bakmayı bırakır. Örnek oyunda doğru yerin dışarıda kalma payı %28 ile %72 arasında tutulur **[ölçüldü]**.
 
 Bir önceki basışa cevap veren kurallarda (basınca kayan taş gibi) önceki ayağın **her** olası yerinden devam edilebildiğini dene. Bot hep iyi yere bastığı için bu açığı göstermez.
+
+Metin ya da harf seçtiren kurallarda (ör. yerdeki harflerle kelime yazma) yanlış seçenek yalnızca aksanı farklı aynı harf olmamalıdır (`NFC` normalizasyonu + taban harf ayrımı); kural cümlesindeki hedef kelimeyle sahaya düşen harflerin aynı kaldığını her dilde test et **[ölçüldü]**.
+
+Ortamın kendi huyu varsa (gezen kedi, çizgi silen dalga, kaygan buz, sönen sokak lambası) şu üç adalet kuralını test et **[ölçüldü]**:
+
+- Huy önceden görünür olmalı ve oyuncunun o an istediği atlayışı/hamleyi beklerken değiştirmemeli.
+- Hareketli engel geçilemeyecek kadar çok sırayı üst üste kapatmamalı ve oyuncunun durduğu ya da taşın bulunduğu kareye oturmamalı.
+- Yanıp sönen ışık saniyede 3'ün çok altında yavaş değişmeli (flaş güvenliği).
 
 ## 3. Oyun aileleri ve çeşitlilik
 
@@ -81,6 +90,12 @@ Dizilimde uyulacaklar:
 - Yeni her bölümün **ilk açılış süresini** ölç.
 - Kayıtlı bölümleri değiştirme. Yeniden düzenleme (refactor) öncesinde eski dizilimleri dosyaya al, sonrasında taş taş aynı kaldığını test et.
 
+**Sunucusuz günlük bölüm ve paylaşılabilir kod.**
+
+- **Günün bölümü** yalnızca yerel tarihten ve sabit tohumdan üretilirse sunucu gerekmez ve o gün herkeste aynı çıkar. Yaz saati (DST) geçişinde gün atlamadığını, art arda günlerin tekrara düşmediğini ve yayımlanmış ilk günlerin sabit kaldığını testle kilitle: üretim işlevi değişirse yayımlanmış günlerin sözü bozulur **[ölçüldü]**.
+- **Paylaşılabilir bölüm kodu** ile oyuncu çizimi sunucusuz paylaşılır: dizilimi, ortamı ve yıldız sayısını sesli harfsiz, karışan karakterlersiz kısa bir koda (ör. 6 işaret + hata denetimi) sıkıştır. Ad ya da serbest yazı taşımadığı için UGC moderasyon ve gizlilik yükü doğmaz. Gelen mesajın içinden kodu ayıklamayı ve yanlış tuşlanan kodların geçersiz sayıldığını test et **[ölçüldü]**.
+- Oyuncunun çizdiği ya da kodla açtığı bölümlerin yıldızları kendi ayrı anahtarında dursun, ana dünyaların ilerlemesine karışmasın.
+
 **İçerik üretim ritmi.** Önce tek bir örnek dünyayı baştan sona bitir, kullanıcıya oynat, sonra çoğalt. Örnek oyunda 12 bölümlük ilk dünya bütün sistemi zorladı, kalan 188 bölüm aynı sözleşmeyle yazıldı.
 
 ## 5. İlerleme, yıldız ve bağışlama
@@ -104,6 +119,7 @@ Botları güvenilir tutmak için:
 - Sis, gece, örtülen görüntü ve hafıza botlarda kolay görünür. Bu bölümler insana sayının gösterdiğinden zordur.
 - Bot sayısını kullanıcıya "benzetim" diye söyle. Gerçek oyuncunun yorumu her zaman üstündür.
 - Bir bölümü kolaylaştırmak için **önce taşı genişlet ya da tempoyu yavaşlat**. Sırayı oyuncunun doğal adımından uzun yapmak kolaylaştırmaz, zorlaştırır **[bot]**.
+- **Yapay rakip ve maç dengesi:** Maç kipinde yapay rakibin becerisi yer başına tek bir sabit sayı olsun; skora göre gizlice değişmesin (gizli dengeleme/lastik bant yok). Eşit eller arasında yüzlerce maç benzetimiyle başlama ya da ev avantajının adil kaldığını ölç **[bot]**.
 
 ## 7. Adalet: çizilen ile yargılanan
 

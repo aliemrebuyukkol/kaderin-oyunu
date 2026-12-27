@@ -144,7 +144,7 @@ Yargılanan nesneyi **yargılandığı ölçüde** çiz. Örnekte taşın yarı�
 | `node test/plays.cjs hand` | Gerçek işaretçiyle kaybet, yeniden dene, geç, ödül al, kaydı koru |
 | `node test/plays.cjs ends` | Her bölüm gerçek çizimle sonuna kadar gider, kazanınca ve kaybedince kart açılır |
 | `node test/plays.cjs faults` | Bozuk kare ve kaybolan grafik işlemcisi oyunu kilitlemez |
-| `node test/screens.cjs` | 5 telefon boyu, 2 dil: taşma, kesik yazı, küçük ya da örtülü düğme yok |
+| `node test/screens.cjs` | 7 telefon boyu (402 ve 420 nokta ara boylar dahil), 2 dil: taşma, kesik yazı, küçük ya da örtülü düğme yok |
 | `node test/speed.cjs` | Bu bilgisayarda bir karenin süresi. Yalnız koş |
 
 Hepsi: `node test/all.cjs`, boş bir M2'de bir iki dakika, yüklü bilgisayarda daha uzun. Testlerin bulamayacağı şey görüntü ve histir. Her sahnenin karesine bak, hareketi **art arda karelerde** incele.
